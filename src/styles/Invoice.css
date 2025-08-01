@@ -1,0 +1,415 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .invoice-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            page-break-inside: avoid;
+            padding-bottom: 10px;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #15506F;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #3f5266;
+        }
+
+        /* Header Section */
+        .header {
+            /* max-width: 80vw; */
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8f0fe 100%);
+            padding: 20px;
+            border-bottom: 1px solid #363e489e;
+            position: relative;
+        }
+
+        .company-name {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #15506F;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .company-details {
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .tax-invoice-badge {
+            position: absolute;
+            top: 42px;
+            margin-top: 35px;
+            right: 20px;
+            background: #15506F !important;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 12px;
+            -webkit-print-color-adjust: exact !important;
+        }
+
+        .mec-logo {
+            margin-bottom: 35px;
+            position: absolute;
+            top: 15px;
+            right: 42px;
+            background: #15506F !important;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            -webkit-print-color-adjust: exact !important;
+        }
+
+        /* Invoice Info Section */
+        .invoice-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            padding-left: 30px;
+            background: #fafbfc;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .invoice-details, .supply-details {
+            flex: 1;
+        }
+
+        .invoice-details h4, .supply-details h4 {
+            color: #15506F;
+            font-size: 12px;
+            margin-bottom: 8px;
+            justify-content: center;
+        }
+
+        .invoice-details p, .supply-details p {
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        /* Billing Section */
+        .billing-section {
+            display: flex;
+            padding: 20px;
+            padding-left: 30px;
+            gap: 20px;
+            
+        }
+
+        .billing-box {
+            flex: 1;
+            border-left: 5px solid #15506F;
+            /* border-left: 5px; */
+            padding: 15px;
+        }
+
+        .billing-box h4 {
+            
+           
+            margin: -15px -15px 10px -15px;
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+
+        .billing-box p {
+            font-size: 11px;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 3px;
+        }
+
+        /* Items Table */
+        .items-table {
+            margin: 0 20px 20px 20px;
+            border-collapse: collapse;
+            width: calc(100% - 40px);
+        }
+
+        .items-table th {
+            color: #357abd;
+            padding: 10px 8px;
+            font-size: 11px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .items-table td {
+            padding: 8px;
+            font-size: 11px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .items-table tbody tr:nth-child(odd) {
+            background: #f8f9fa;
+        }
+
+        .items-table .description {
+            text-align: left;
+            width: 35%;
+        }
+
+        .items-table .amount {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .total-row {
+            background: #f8f9fa !important;
+            font-weight: bold;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            display: flex;
+            gap: 20px;
+            margin: 0 20px 20px 20px;
+        }
+
+        .invoice-summary, .tax-summary {
+            flex: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .summary-header {
+            background: #15506F;
+            color: white;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .summary-content {
+            background: #f8f9fa;
+            padding: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 14px;
+            color: #15506F;
+            border-top: 2px solid #15506F;
+            padding-top: 8px;
+            margin-top: 10px;
+        }
+
+        /* Amount in Words - Integrated within invoice summary */
+        .amount-words-integrated {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 9px;
+            font-style: italic;
+            color: #666;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        /* Bank & QR Section - Integrated within tax summary */
+        .bank-qr-integrated {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .bank-details-integrated {
+            flex: 2;
+            font-size: 9px;
+            line-height: 1.3;
+            padding :5px;
+            border: 1px solid #00000035;
+            border-radius: 5px;
+        }
+
+        .bank-details-integrated h4 {
+            color: #15506F;
+            margin-bottom: 6px;
+            font-size: 10px;
+        }
+
+        .bank-details-integrated p {
+            margin-bottom: 2px;
+            color: #333;
+        }
+
+        .qr-section-integrated {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #00000035;
+            border-radius: 5px;
+        }
+
+        .qr-placeholder-integrated {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #15506F;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #15506F;
+            background: white;
+            border-radius: 2px;
+            line-height: 1;
+        }
+
+        .qr-section-integrated p {
+            font-size: 8px;
+            color: #666;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .amount-words {
+            margin: 0 20px 20px 20px;
+            font-size: 11px;
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            border: 1px solid #cccccc5b;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        /* Terms Section */
+        .terms-section {
+            display: flex;
+            gap: 20px;
+            margin: 0 0px 20px 20px;
+            font-size: 11px;
+        }
+
+        .terms {
+            flex: 2;
+        }
+
+        .terms h4 {
+            color: #15506F;
+            margin-bottom: 5px;
+        }
+
+        .terms ol {
+            padding-left: 16px;
+            line-height: 1.6;
+        }
+
+        .terms li {
+            margin-bottom: 0px;
+        }
+
+        .signature-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .signature-section h4 {
+            color: #15506F;
+            margin-bottom: 5px;
+        }
+
+        .confirmation-text {
+            font-size: 10px;
+            color: #666;
+            
+            text-align: center;
+            font-style: italic;
+        }
+
+        .company-signature {
+            text-align: right;
+            margin: 10px 20px 20px;
+            font-size: 12px;
+        }
+
+        .company-signature p {
+            margin-bottom: 4px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                max-width: none;
+                margin: 0;
+            }
+
+            .print-button {
+                display: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 0.5cm;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .billing-section,
+            .summary-section,
+            .bank-qr-section,
+            .terms-section {
+                flex-direction: column;
+            }
+
+            .invoice-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    
